@@ -53,7 +53,7 @@ Output: {evalResult}";
                     string? base64Png = PicoGkRenderer.CaptureSnapshotBase64(view);
                     if (!string.IsNullOrEmpty(base64Png))
                     {
-                        byte[] rawBytes = Convert.FromBase64String(base64Png);
+                        byte[] rawBytes = System.Text.Encoding.UTF8.GetBytes(base64Png);
                         contentBlocks.Add(new ImageContentBlock
                         {
                             Data = rawBytes,
@@ -99,7 +99,7 @@ Output: {evalResult}";
             string? base64Png = PicoGkRenderer.CaptureSnapshotBase64(view);
             if (!string.IsNullOrEmpty(base64Png))
             {
-                byte[] rawBytes = Convert.FromBase64String(base64Png);
+                byte[] rawBytes = System.Text.Encoding.UTF8.GetBytes(base64Png);
                 contentBlocks.Add(new TextContentBlock { Text = $"Snapshot rendered from '{view}' angle." });
                 contentBlocks.Add(new ImageContentBlock
                 {
