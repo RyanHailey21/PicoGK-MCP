@@ -19,14 +19,23 @@ namespace PicoGK.Mcp
                 switch (view.ToLowerInvariant())
                 {
                     case "top":
-                        viewer.qOrientation = Quaternion.CreateFromYawPitchRoll(0, (float)(-Math.PI / 2.0), 0);
+                        viewer.qOrientation = viewer.qOrientationTop;
                         break;
                     case "front":
-                        viewer.qOrientation = Quaternion.Identity;
+                        viewer.qOrientation = viewer.qOrientationFront;
                         break;
                     case "side":
                     case "right":
-                        viewer.qOrientation = Quaternion.CreateFromYawPitchRoll((float)(Math.PI / 2.0), 0, 0);
+                        viewer.qOrientation = viewer.qOrientationRight;
+                        break;
+                    case "left":
+                        viewer.qOrientation = viewer.qOrientationLeft;
+                        break;
+                    case "back":
+                        viewer.qOrientation = viewer.qOrientationBack;
+                        break;
+                    case "bottom":
+                        viewer.qOrientation = viewer.qOrientationBottom;
                         break;
                     case "isometric":
                     default:

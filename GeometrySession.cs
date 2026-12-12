@@ -33,6 +33,7 @@ namespace PicoGK.Mcp
                 m_mshActive = null;
                 m_latActive = null;
                 m_modelName = name;
+                ShowInViewer();
             }
         }
 
@@ -44,6 +45,7 @@ namespace PicoGK.Mcp
                 m_mshActive = msh;
                 m_latActive = null;
                 m_modelName = name;
+                ShowInViewer();
             }
         }
 
@@ -55,7 +57,20 @@ namespace PicoGK.Mcp
                 m_voxActive = new Voxels(lat);
                 m_mshActive = null;
                 m_modelName = name;
+                ShowInViewer();
             }
+        }
+
+        private void ShowInViewer()
+        {
+            try
+            {
+                var v = PicoGK.Library.oViewer();
+                v.RemoveAllObjects();
+                if (m_voxActive != null) v.Add(m_voxActive, 0);
+                else if (m_mshActive != null) v.Add(m_mshActive, 0);
+            }
+            catch (System.Exception ex) { System.Console.Error.WriteLine("[GeometrySession] viewer add failed: " + ex.Message); }
         }
 
         public (Voxels? vox, Mesh? msh, Lattice? lat) GetActiveModel()
